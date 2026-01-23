@@ -208,7 +208,7 @@ function renderProperties() {
             <div class="prop-group mt-3">
                 <label class="prop-label">Font Color</label>
                 <div class="color-picker-row">
-                    <input type="color" id="prop-text-color" value="${el.color}" class="color-swatch">
+                    <input type="color" id="prop-text-color" value="${el.color}" class="color-change">
                     <input type="text" id="prop-text-color-hex" value="${el.color.toUpperCase()}" class="input-dark font-mono uppercase">
                 </div>
             </div>
@@ -283,7 +283,8 @@ function updateProp(prop, value, triggerFullRender) {
 function startDrag(e, el) {
     let startX = e.clientX - el.x; let startY = e.clientY - el.y;
     const onMove = (me) => {
-        el.x = me.clientX - startX; el.y = me.clientY - startY;
+        el.x = Math.max(0, Math.min(me.clientX - startX, canvas.clientWidth - el.width));
+        el.y = Math.max(0, Math.min(me.clientY - startY, canvas.clientHeight - el.height));
         const dom = document.getElementById(el.id);
         dom.style.left = el.x + 'px'; dom.style.top = el.y + 'px';
         ['prop-x', 'prop-y'].forEach(id => { 

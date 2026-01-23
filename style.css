@@ -6,7 +6,8 @@
     --border-color: #383838;
     --text-muted: #999;
     --header-h: 48px;
-    --sidebar-w: 240px;
+    --layers-w: 200px;
+    --props-w: 270px;
 }
 
 * {
@@ -150,7 +151,6 @@ body {
 }
 
 .sidebar {
-    width: var(--sidebar-w);
     background-color: var(--figma-sidebar);
     display: flex;
     flex-direction: column;
@@ -158,10 +158,12 @@ body {
 }
 
 .layers-sidebar {
+    width: var(--layers-w);
     border-right: 1px solid var(--border-color);
 }
 
 .properties-sidebar {
+    width: var(--props-w);
     border-left: 1px solid var(--border-color);
 }
 
@@ -355,6 +357,8 @@ body {
     display: flex;
     flex-direction: column;
     gap: 16px;
+    flex: 1;
+    overflow-y: auto;
 }
 
 .empty-state {
