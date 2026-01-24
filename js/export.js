@@ -142,7 +142,7 @@ function exportHTML() {
     downloadLink.download = 'design-export.html';
     downloadLink.click();
     
-    alert('HTML exported successfully! ✅');
+    alert('HTML exported successfully!');
 }
 
 window.exportHTML = exportHTML;

@@ -1,13 +1,13 @@
 
 document.addEventListener('DOMContentLoaded', () => {
-    console.log('🚀 Initializing Design Tool...');
+    console.log('Initializing Design Tool');
     
     // localStorage ka support check krne ke liye
     if (typeof(Storage) !== "undefined") {
-        console.log('✅ localStorage is supported');
+        console.log('localStorage is supported');
     } else {
-        console.warn('⚠️ localStorage is NOT supported');
-        alert('⚠️ Warning: Your browser does not support localStorage. Save/Load will not work!');
+        console.warn('localStorage is NOT supported');
+        alert('Warning: Your browser does not support localStorage. Save/Load will not work!');
     }
     
     // Setup image upload
@@ -29,7 +29,7 @@ document.addEventListener('DOMContentLoaded', () => {
             
             imageInput.value = '';
         });
-        console.log('✅ Image upload configured');
+        console.log('Image upload configured');
     }
     
     // jo bhi layout save hai usko load karega
@@ -38,11 +38,11 @@ document.addEventListener('DOMContentLoaded', () => {
     // pehle jo empty state tha usko history me load
     if (allElements.length === 0) {
         addToHistory();
-        console.log('✅ Initial history state saved');
+        console.log('Initial history state saved');
     }
     
-    console.log('✅ Design Tool initialized successfully!');
-    console.log('📊 Current elements:', allElements.length);
+    console.log('Design Tool initialized successfully!');
+    console.log('Current elements:', allElements.length);
 });
 
 window.onload = () => {
