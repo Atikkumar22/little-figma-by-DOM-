@@ -28,8 +28,7 @@ function showPropertiesPanel() {
                 <input type="number" id="prop-y" value="${Math.round(selectedElement.y)}" 
                        class="input-dark" ${selectedElement.locked ? 'disabled' : ''}>
             </div>
-        </div>
-    `;
+        </div>`;
     
     if (selectedElement.locked) {
         propertiesHTML += '<div style="color: #F59E0B; font-size: 11px; text-align: center; margin-top: 12px;">🔒 Element is locked</div>';
@@ -86,8 +85,7 @@ function showPropertiesPanel() {
             <label class="prop-label">Rotation</label>
             <input type="range" id="prop-rot" min="0" max="360" value="${selectedElement.rotation}" 
                    class="rot-slider" ${selectedElement.locked ? 'disabled' : ''}>
-        </div>
-    `;
+        </div>`;
     
     propertiesPanel.innerHTML = propertiesHTML;
     

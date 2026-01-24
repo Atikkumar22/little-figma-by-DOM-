@@ -1,4 +1,4 @@
-// ========== SELECTING ELEMENTS ==========
+//SELECTING ELEMENTS 
 
 function selectElement(elementId) {
     if (currentlySelectedElement === elementId) return;
@@ -24,10 +24,9 @@ function handleCanvasClick(event) {
     }
 }
 
-// Expose to global scope
 window.handleCanvasClick = handleCanvasClick;
 
-// ========== LOCK/UNLOCK FEATURE ==========
+//LOCK/UNLOCK FEATURE
 
 function toggleLock() {
     if (!currentlySelectedElement) {
@@ -46,7 +45,6 @@ function toggleLock() {
     updateLayersList();
 }
 
-// Expose to global scope
 window.toggleLock = toggleLock;
 
 function updateLockButtonState() {
@@ -71,7 +69,7 @@ function updateLockButtonState() {
     }
 }
 
-// ========== LAYER ORDER ==========
+//LAYER ORDER
 
 function changeOrder(direction) {
     if (!currentlySelectedElement) return;
@@ -97,5 +95,4 @@ function changeOrder(direction) {
     updateLayersList();
 }
 
-// Expose to global scope
 window.changeOrder = changeOrder;

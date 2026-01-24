@@ -1,4 +1,3 @@
-
 function updateLayersList() {
     layersListPanel.innerHTML = '';
     const reversedElements = [...allElements].sort((a, b) => b.zIndex - a.zIndex);

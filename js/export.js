@@ -1,5 +1,3 @@
-// ========== EXPORT FUNCTIONS ==========
-
 function exportJSON() {
     const jsonData = JSON.stringify(allElements, null, 2);
     const blob = new Blob([jsonData], { type: 'application/json' });
@@ -9,7 +7,6 @@ function exportJSON() {
     downloadLink.click();
 }
 
-// Expose to global scope
 window.exportJSON = exportJSON;
 
 function exportHTML() {
@@ -148,5 +145,4 @@ function exportHTML() {
     alert('HTML exported successfully! ✅');
 }
 
-// Expose to global scope
 window.exportHTML = exportHTML;

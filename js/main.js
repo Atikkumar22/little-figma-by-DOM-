@@ -1,9 +1,8 @@
-// ========== INITIALIZATION ==========
 
 document.addEventListener('DOMContentLoaded', () => {
     console.log('🚀 Initializing Design Tool...');
     
-    // Check localStorage support
+    // localStorage ka support check krne ke liye
     if (typeof(Storage) !== "undefined") {
         console.log('✅ localStorage is supported');
     } else {
@@ -33,10 +32,10 @@ document.addEventListener('DOMContentLoaded', () => {
         console.log('✅ Image upload configured');
     }
     
-    // Load saved layout
+    // jo bhi layout save hai usko load karega
     loadSavedLayout();
     
-    // Save initial empty state to history
+    // pehle jo empty state tha usko history me load
     if (allElements.length === 0) {
         addToHistory();
         console.log('✅ Initial history state saved');
@@ -46,7 +45,6 @@ document.addEventListener('DOMContentLoaded', () => {
     console.log('📊 Current elements:', allElements.length);
 });
 
-// Also load on window load (fallback)
 window.onload = () => {
     if (!document.readyState || document.readyState === 'complete') {
         loadSavedLayout();

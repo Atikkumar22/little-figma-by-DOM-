@@ -1,20 +1,20 @@
-// ========== SAVE AND LOAD ==========
+//SAVE AND LOAD 
 
 function saveLayout() {
     try {
-        // Check if localStorage is available
+        // localstorage availabel h ki ni check krta hai
         if (typeof(Storage) === "undefined") {
             alert('❌ Your browser does not support localStorage!');
             return;
         }
         
-        // Check if there are elements to save
+        // check ki koi element hai save krne ke liye
         if (allElements.length === 0) {
             alert('⚠️ No elements to save! Add some elements first.');
             return;
         }
         
-        // Save to localStorage
+        // Saves to localStorage
         const dataToSave = JSON.stringify(allElements);
         localStorage.setItem('design_tool_data', dataToSave);
         
@@ -27,12 +27,11 @@ function saveLayout() {
     }
 }
 
-// Expose to global scope
 window.saveLayout = saveLayout;
 
 function loadSavedLayout() {
     try {
-        // Check if localStorage is available
+        // Check krta h ki localStorage available h?
         if (typeof(Storage) === "undefined") {
             console.warn('localStorage not supported');
             return;
@@ -44,7 +43,7 @@ function loadSavedLayout() {
             allElements = JSON.parse(savedData);
             console.log('✅ Loaded:', allElements.length, 'elements');
             
-            // Render loaded elements
+            //loaded elements Render  krne ke liye call
             drawAllElements();
             updateLayersList();
         } else {
@@ -57,7 +56,7 @@ function loadSavedLayout() {
     }
 }
 
-// Clear saved data (debugging function)
+// Clear saved data
 function clearSavedLayout() {
     try {
         localStorage.removeItem('design_tool_data');
@@ -68,5 +67,4 @@ function clearSavedLayout() {
     }
 }
 
-// Expose for debugging (optional)
 window.clearSavedLayout = clearSavedLayout;

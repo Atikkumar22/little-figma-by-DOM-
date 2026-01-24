@@ -1,5 +1,3 @@
-
-
 document.addEventListener('keydown', (event) => {
     if (event.target.tagName === 'INPUT' || event.target.tagName === 'TEXTAREA') return;
     if (event.target.contentEditable === 'true') return;

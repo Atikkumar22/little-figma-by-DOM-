@@ -1,5 +1,3 @@
-// ========== ADDING NEW ELEMENTS ==========
-
 function addElement(elementType) {
     const uniqueId = 'el-' + Date.now();
     const sameTypeCount = allElements.filter(elem => elem.type === elementType).length + 1;
@@ -33,16 +31,14 @@ function addElement(elementType) {
     updateLayersList();
 }
 
-// Make function available globally for onclick
 window.addElement = addElement;
 
-// ========== IMAGE UPLOAD ==========
+//IMAGE UPLOAD
 
 function triggerImageUpload() {
     document.getElementById('imageUpload').click();
 }
 
-// Expose to global scope
 window.triggerImageUpload = triggerImageUpload;
 
 function addImageToCanvas(imageData) {
@@ -73,7 +69,7 @@ function addImageToCanvas(imageData) {
     updateLayersList();
 }
 
-// ========== DELETE AND DUPLICATE ==========
+//DELETE AND DUPLICATE
 
 function deleteElement() {
     if (!currentlySelectedElement) {
@@ -100,7 +96,6 @@ function deleteElement() {
     }
 }
 
-// Expose to global scope
 window.deleteElement = deleteElement;
 
 function duplicateElement() {

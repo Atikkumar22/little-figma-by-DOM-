@@ -1,5 +1,3 @@
-// ========== UNDO/REDO FUNCTIONALITY ==========
-
 function addToHistory() {
     currentHistoryPosition++;
     historyStates = historyStates.slice(0, currentHistoryPosition);
