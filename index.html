@@ -5,34 +5,30 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Figma From Meesho</title>
     <link rel="stylesheet" href="style.css">
-    <link
-    href="https://cdn.jsdelivr.net/npm/remixicon@4.8.0/fonts/remixicon.css"
-    rel="stylesheet"/>
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.8.0/fonts/remixicon.css" rel="stylesheet">
 </head>
 <body class="app-container">
-
-    <!-- Top Navigation Bar -->
     <header class="figma-header">
         <div class="header-left">
             <div class="logo-container">
-                <svg width="20" height="30" viewBox="0 0 38 57" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M19 28.5C19 23.2533 14.7467 19 9.5 19C4.25329 19 0 23.2533 0 28.5C0 33.7467 4.25329 38 9.5 38H19V28.5Z" fill="#1ABCFE"/>
-                    <path d="M0 9.5C0 4.25329 4.25329 0 9.5 0H19V19H9.5C4.25329 19 0 14.7467 0 9.5Z" fill="#F24E1E"/>
-                    <path d="M19 0H28.5C33.7467 0 38 4.25329 38 9.5C38 14.7467 33.7467 19 28.5 19H19V0Z" fill="#FF7262"/>
-                    <path d="M38 28.5C38 33.7467 33.7467 38 28.5 38C23.2533 38 19 33.7467 19 28.5C19 23.2533 23.2533 19 28.5 19C33.7467 19 38 23.2533 38 28.5Z" fill="#A259FF"/>
-                    <path d="M19 47.5C19 52.7467 14.7467 57 9.5 57C4.25329 57 0 52.7467 0 47.5C0 42.2533 4.25329 38 9.5 38H19V47.5Z" fill="#0ACF83"/>
-                </svg>
+                <img src="logo1-removebg-preview.png" alt="logo" class="app-logo">
                 <span class="logo-text">Figma From Meesho</span>
             </div>
-            
-            <div class="header-center">
-                <div class="tool-buttons">
-                    <button onclick="addElement('rectangle')" class="tool-btn" title="Rectangle"><i class="ri-rectangle-line"></i></button>
-                    <button onclick="addElement('circle')" class="tool-btn" title="Circle"><i class="ri-circle-line"></i></button>
-                    <button onclick="addElement('triangle')" class="tool-btn" title="Triangle"><i class="ri-triangle-line"></i></button>
-                    <button onclick="addElement('arrow')" class="tool-btn" title="Arrow"><i class="ri-arrow-right-line"></i></button>
-                    <button onclick="addElement('text')" class="tool-btn" title="Text Box"><i class="ri-t-box-line"></i></button>
-                </div>
+        </div>
+
+        <div class="header-center">
+            <div class="tool-buttons">
+                <button onclick="addElement('rectangle')" class="tool-btn" title="Rectangle"><i class="ri-rectangle-line"></i></button>
+                <button onclick="addElement('circle')" class="tool-btn" title="Circle"><i class="ri-circle-line"></i></button>
+                <button onclick="addElement('triangle')" class="tool-btn" title="Triangle"><i class="ri-triangle-line"></i></button>
+                <button onclick="addElement('arrow')" class="tool-btn" title="Arrow"><i class="ri-arrow-right-line"></i></button>
+                <button onclick="addElement('text')" class="tool-btn" title="Text Box"><i class="ri-t-box-line"></i></button>
+                <button onclick="triggerImageUpload()" class="tool-btn" title="Upload Image"><i class="ri-image-add-line"></i></button>
+                
+                <div style="width: 1px; height: 24px; background: #444; margin: 0 4px;"></div>
+                
+                <button onclick="toggleLock()" class="tool-btn" title="Lock/Unlock" id="lockBtn"><i class="ri-lock-unlock-line"></i></button>
+                <button onclick="deleteElement()" class="tool-btn tool-btn-danger" title="Delete"><i class="ri-delete-bin-line"></i></button>
             </div>
         </div>
 
@@ -44,7 +40,6 @@
     </header>
 
     <main class="main-editor">
-        <!-- Left Sidebar: Layers Panel -->
         <aside class="sidebar layers-sidebar">
             <div class="sidebar-header">
                 <span class="sidebar-title">Layers</span>
@@ -58,12 +53,48 @@
                 </div>
             </div>
             <div id="layers-list" class="layers-container"></div>
+            
+            <div class="shortcuts-box">
+                <div class="shortcuts-title">⌨️ Shortcuts</div>
+                <div class="shortcuts-grid">
+                    <div class="shortcut-item">
+                        <span class="shortcut-key">Ctrl+Z</span>
+                        <span class="shortcut-label">Undo</span>
+                    </div>
+                    <div class="shortcut-item">
+                        <span class="shortcut-key">Ctrl+Y</span>
+                        <span class="shortcut-label">Redo</span>
+                    </div>
+                    <div class="shortcut-item">
+                        <span class="shortcut-key">Ctrl+C</span>
+                        <span class="shortcut-label">Copy</span>
+                    </div>
+                    <div class="shortcut-item">
+                        <span class="shortcut-key">Ctrl+V</span>
+                        <span class="shortcut-label">Paste</span>
+                    </div>
+                    <div class="shortcut-item">
+                        <span class="shortcut-key">Ctrl+D</span>
+                        <span class="shortcut-label">Duplicate</span>
+                    </div>
+                    <div class="shortcut-item">
+                        <span class="shortcut-key">Ctrl+L</span>
+                        <span class="shortcut-label">Lock</span>
+                    </div>
+                    <div class="shortcut-item">
+                        <span class="shortcut-key">Del</span>
+                        <span class="shortcut-label">Delete</span>
+                    </div>
+                    <div class="shortcut-item">
+                        <span class="shortcut-key">Arrows</span>
+                        <span class="shortcut-label">Move</span>
+                    </div>
+                </div>
+            </div>
         </aside>
 
-        <!-- Main Workspace Canvas -->
         <section id="canvas" onclick="handleCanvasClick(event)"></section>
 
-        <!-- Right Sidebar: Properties Panel -->
         <aside class="sidebar properties-sidebar">
             <div class="sidebar-header">
                 <span class="sidebar-title">Properties</span>
@@ -74,6 +105,21 @@
         </aside>
     </main>
 
-    <script src="script.js"></script>
+    <input type="file" id="imageUpload" accept="image/*" style="display: none;">
+    
+    <!-- Load JS files in correct order -->
+    <script src="js/state.js"></script>
+    <script src="js/history.js"></script>
+    <script src="js/clipboard.js"></script>
+    <script src="js/elements.js"></script>
+    <script src="js/selection.js"></script>
+    <script src="js/render.js"></script>
+    <script src="js/layers.js"></script>
+    <script src="js/properties.js"></script>
+    <script src="js/interactions.js"></script>
+    <script src="js/keyboard.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/export.js"></script>
+    <script src="js/main.js"></script>
 </body>
 </html>
